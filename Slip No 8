@@ -1,0 +1,78 @@
+Q.1) Write a Python program to accept a string. Find and print the number of upper 
+case alphabets
+and lower case alphabets:
+
+def count_upper_lower(input_string):
+    # Initialize counters
+    upper_count = 0
+    lower_count = 0
+    
+    # Iterate through each character in the string
+    for char in input_string:
+        # Check if the character is an uppercase letter
+        if char.isupper():
+            upper_count += 1
+        # Check if the character is a lowercase letter
+        elif char.islower():
+            lower_count += 1
+    
+    # Print the results
+    print(f"Number of uppercase letters: {upper_count}")
+    print(f"Number of lowercase letters: {lower_count}")
+# Example usage
+user_input = input("Enter a string: ")
+count_upper_lower(user_input)
+def print_board(board):
+    for row in board:
+        print(" | ".join(row))
+        print("-" * 5)
+def check_winner(board, player):
+    for i in range(3):
+        if all(board[i][j] == player for j in range(3)) or all(board[j]
+[i] == player for j in range(3)):
+            return True
+    if all(board[i][i] == player for i in range(3)) or all(board[i][2 
+i] == player for i in range(3)):
+        return True
+    return False
+def is_board_full(board):
+    return all(cell != ' ' for row in board for cell in row)
+def tic_tac_toe():
+    board = [[' ' for _ in range(3)] for _ in range(3)]
+Downloaded by Aritc369  (artic1899@gmail.com)
+lOMoARcPSD|44726625
+    current_player = 'X'
+    
+    while True:
+        print_board(board)
+        
+        # Input validation for row and column
+        try:
+            row, col = map(int, input(f"Player {current_player}, enter 
+row and column (0, 1, or 2): ").split())
+            
+            # Check if input is within bounds
+            if row not in range(3) or col not in range(3):
+                print("Invalid input. Please enter values between 0 and
+2 for both row and column.")
+                continue
+                
+            if board[row][col] == ' ':
+                board[row][col] = current_player
+                if check_winner(board, current_player):
+                    print_board(board)
+                    print(f"Player {current_player} wins!")
+                    break
+                elif is_board_full(board):
+                    print_board(board)
+                    print("It's a draw!")
+                    break
+                current_player = 'O' if current_player == 'X' else 'X'
+            else:
+                print("Cell already occupied. Try again.")
+        except ValueError:
+            print("Invalid input. Please enter two integers separated 
+by a space.")
+        
+if __name__ == "__main__":
+    tic_tac_toe()
