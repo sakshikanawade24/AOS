@@ -7,7 +7,6 @@ def cryptarithmetic():
     digits = range(10)
     
     # All the letters involved
-Downloaded by Aritc369  (artic1899@gmail.com)
 lOMoARcPSD|44726625
     letters = 'TWOFRU'
     
@@ -32,8 +31,10 @@ letter_to_digit['O']
     print("No solution found.")
 if __name__ == "__main__":
     cryptarithmetic()
+
 Q.2) Write a Python program to implement Simple Chatbot.
-import random
+import random:
+
 def simple_chatbot():
     responses = {
         "hello": ["Hi there!", "Hello!", "Hey!"],
