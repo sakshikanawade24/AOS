@@ -1,7 +1,6 @@
-Slip 6:
 Q.1) Write a python program to remove stop words for a given passage from a text file 
 using
-NLTK?. :
+NLTK?:
 
 import nltk
 from nltk.corpus import stopwords
@@ -17,7 +16,6 @@ stop_words]
     
     return filtered_text
 file_path = 'sample_text.txt'  
-Downloaded by Aritc369  (artic1899@gmail.com)
 lOMoARcPSD|44726625
 lOMoARcPSD|44726625
 try:
@@ -30,7 +28,6 @@ except FileNotFoundError:
 print(f"Error: File '{file_path}' not found.")
 except Exception as e:
 print(f"Error: {e}")
-
 
 Q.2) Write a Python program to implement Breadth First Search algorithm. Refer the 
 following:
@@ -60,5 +57,4 @@ dfs(graph, neighbor, goal, visited, path)
 if __name__ == "__main__":
 initial_node = 1
 goal_node = 7
-Downloaded by Aritc369  (artic1899@gmail.com)
-    dfs(graph, initial_node, goal_node
+    dfs(graph, initial_node, goal_node)
