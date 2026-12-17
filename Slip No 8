@@ -39,7 +39,6 @@ def is_board_full(board):
     return all(cell != ' ' for row in board for cell in row)
 def tic_tac_toe():
     board = [[' ' for _ in range(3)] for _ in range(3)]
-Downloaded by Aritc369  (artic1899@gmail.com)
 lOMoARcPSD|44726625
     current_player = 'X'
     
