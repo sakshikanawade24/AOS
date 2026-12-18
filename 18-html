@@ -1,0 +1,91 @@
+QUE 1:
+terminal commands:
+mkdir Slip18
+cd Slip18
+nano index.html
+
+program:
+index.html:
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2D Transformation</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 40px;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            margin: 50px;
+            transition: transform 1s;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>2D Image Transformation</h2>
+
+    <img id="myImage"
+         src="https://picsum.photos/300/300"
+         alt="Sample Image">
+
+    <br>
+
+    <button onclick="rotate()">Rotate</button>
+    <button onclick="scale()">Scale</button>
+    <button onclick="translate()">Translate</button>
+    <button onclick="resetImage()">Reset</button>
+
+    <script>
+        let angle = 0;
+        let size = 1;
+        let move = 0;
+
+        let img = document.getElementById("myImage");
+
+        function rotate() {
+            angle = angle + 45;
+            updateImage();
+        }
+
+        function scale() {
+            size = size + 0.2;
+            updateImage();
+        }
+
+        function translate() {
+            move = move + 30;
+            updateImage();
+        }
+
+        function updateImage() {
+            img.style.transform =
+                "rotate(" + angle + "deg) " +
+                "scale(" + size + ") " +
+                "translateX(" + move + "px)";
+        }
+
+        function resetImage() {
+            angle = 0;
+            size = 1;
+            move = 0;
+            updateImage();
+        }
+    </script>
+
+</body>
+</html>
