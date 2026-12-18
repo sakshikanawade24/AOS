@@ -1,0 +1,77 @@
+mkdir Slip7
+cd Slip7
+nano index.html
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Download Progress</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 100px;
+        }
+
+        progress {
+            width: 300px;
+            height: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Download Progress Bar</h2>
+
+    <button onclick="startDownload()">
+        Start Download
+    </button>
+
+    <br><br>
+
+    <progress id="progressBar" value="0" max="100"></progress>
+
+    <p id="message">0%</p>
+
+    <script>
+        function startDownload() {
+
+            let progress = 0;
+
+            let bar = document.getElementById("progressBar");
+            let msg = document.getElementById("message");
+
+            bar.value = 0;
+            msg.innerHTML = "0%";
+
+            let timer = setInterval(function() {
+
+                progress = progress + 5;
+
+                bar.value = progress;
+                msg.innerHTML = progress + "%";
+
+                if (progress >= 100) {
+
+                    clearInterval(timer);
+
+                    alert("Download completed");
+                }
+
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
