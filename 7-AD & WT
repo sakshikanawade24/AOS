@@ -1,0 +1,166 @@
+sudo systemctl start neo4j
+cypher-shell -u neo4j
+:use neo4j
+---------------
+CREATE
+(c1:Customer {name:'Rahul', city:'Pune'}),
+(c2:Customer {name:'Priya', city:'Mumbai'}),
+(c3:Customer {name:'Amit', city:'Pune'}),
+(c4:Customer {name:'Sneha', city:'Nashik'});
+------------------------------
+CREATE
+(p1:Plant {
+    name:'Rose',
+    type:'Flowering',
+    category:'Flowering',
+    popularity:90
+}),
+
+(p2:Plant {
+    name:'Jasmine',
+    type:'Flowering',
+    category:'Flowering',
+    popularity:85
+}),
+
+(p3:Plant {
+    name:'Money Plant',
+    type:'Indoor',
+    category:'Indoor',
+    popularity:70
+}),
+
+(p4:Plant {
+    name:'Bougainvillea',
+    type:'Creepers',
+    category:'Flowering',
+    popularity:80
+}),
+
+(p5:Plant {
+    name:'Grape Vine',
+    type:'Creepers',
+    category:'Fruit',
+    popularity:75
+}),
+
+(p6:Plant {
+    name:'Tulsi',
+    type:'Medicinal',
+    category:'Medicinal',
+    popularity:65
+});
+-------------------------------
+CREATE
+(f1:Fertilizer {name:'Organic Fertilizer', price:200}),
+(f2:Fertilizer {name:'Compost', price:150}),
+(f3:Fertilizer {name:'Vermicompost', price:250});
+--------------------------------------
+CREATE
+(pr1:Product {name:'Garden Pot', price:100}),
+(pr2:Product {name:'Water Sprayer', price:300});
+-------------------------------------
+CREATE
+(s1:Supplier {name:'Green Nursery', city:'Pune'}),
+(s2:Supplier {name:'Nature Suppliers', city:'Mumbai'}),
+(s3:Supplier {name:'Plant World', city:'Nashik'});
+------------------------------------
+CREATE (a:App {name:'Nursery App'});
+-------------------------------
+MATCH
+(c1:Customer {name:'Rahul'}),
+(c2:Customer {name:'Priya'}),
+(c3:Customer {name:'Amit'}),
+(c4:Customer {name:'Sneha'}),
+(p1:Plant {name:'Rose'}),
+(p2:Plant {name:'Jasmine'}),
+(p3:Plant {name:'Money Plant'}),
+(p4:Plant {name:'Bougainvillea'}),
+(p5:Plant {name:'Grape Vine'}),
+(p6:Plant {name:'Tulsi'})
+
+CREATE
+(c1)-[:PURCHASED {qty:600, date:date()}]->(p1),
+(c2)-[:PURCHASED {qty:550, date:date()-duration({days:1})}]->(p2),
+(c3)-[:PURCHASED {qty:700, date:date()-duration({days:1})}]->(p3),
+(c4)-[:PURCHASED {qty:300, date:date()}]->(p4),
+(c1)-[:PURCHASED {qty:800, date:date()-duration({days:2})}]->(p5),
+(c2)-[:PURCHASED {qty:400, date:date()}]->(p6);
+-----------------------------------------------
+MATCH
+(c1:Customer {name:'Rahul'}),
+(c2:Customer {name:'Priya'}),
+(f1:Fertilizer {name:'Organic Fertilizer'}),
+(f2:Fertilizer {name:'Compost'}),
+(pr1:Product {name:'Garden Pot'})
+
+CREATE
+(c1)-[:BUYS {qty:2, date:date()}]->(f1),
+(c2)-[:BUYS {qty:3, date:date()}]->(f2),
+(c1)-[:BUYS {qty:1, date:date()}]->(pr1);
+------------------------------
+MATCH
+(s1:Supplier {name:'Green Nursery'}),
+(s2:Supplier {name:'Nature Suppliers'}),
+(s3:Supplier {name:'Plant World'}),
+(p4:Plant {name:'Bougainvillea'}),
+(p5:Plant {name:'Grape Vine'}),
+(p1:Plant {name:'Rose'}),
+(p2:Plant {name:'Jasmine'})
+
+CREATE
+(s1)-[:SUPPLIES]->(p4),
+(s1)-[:SUPPLIES]->(p5),
+(s2)-[:SUPPLIES]->(p4),
+(s2)-[:SUPPLIES]->(p1),
+(s3)-[:SUPPLIES]->(p5),
+(s3)-[:SUPPLIES]->(p2);
+--------------------------------------
+MATCH
+(c1:Customer {name:'Rahul'}),
+(c2:Customer {name:'Priya'}),
+(c3:Customer {name:'Amit'}),
+(a:App {name:'Nursery App'})
+
+CREATE
+(c1)-[:RECOMMENDS]->(a),
+(c2)-[:RECOMMENDS]->(a),
+(c3)-[:RECOMMENDS]->(a);
+--------------------------------------
+MATCH
+(c1:Customer {name:'Rahul'}),
+(c2:Customer {name:'Priya'}),
+(c3:Customer {name:'Amit'}),
+(a:App {name:'Nursery App'})
+
+CREATE
+(c1)-[:RATED {rating:5}]->(a),
+(c2)-[:RATED {rating:4}]->(a),
+(c3)-[:RATED {rating:5}]->(a);
+---------------------------------------
+Execute: MATCH (n)
+        RETURN n;
+----------------------
+To display connected nodes and relationships:
+MATCH (n)-[r]->(m)
+RETURN n,r,m;
+-----------------------------------
+A]: MATCH (p:Plant)
+RETURN DISTINCT p.type;
+
+B]: MATCH (p:Plant)
+WHERE p.category = 'Flowering'
+RETURN p.name, p.popularity
+ORDER BY p.popularity DESC;
+
+C]: MATCH (c:Customer)-[r:PURCHASED]->(p:Plant)
+WHERE r.qty > 500
+AND r.date >= date() - duration({days:2})
+AND r.date <= date()
+RETURN p.name, r.qty, r.date;
+
+D]: MATCH (s:Supplier)-[:SUPPLIES]->(p:Plant)
+WHERE p.type = 'Creepers'
+RETURN s.name, COUNT(p) AS totalPlants
+ORDER BY totalPlants DESC;
+
