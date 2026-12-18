@@ -1,0 +1,36 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>3D Text with Hover Effect</title> 
+    <style> 
+        body { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background-color: #f0f0f0; /* Light background for contrast */ 
+            font-family: 'Arial', sans-serif; /* Font style */ 
+        } 
+ 
+        .text { 
+            font-size: 60px; /* Font size */ 
+            color: #3498db; /* Initial color */ 
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2); /* Initial shadow for depth */ 
+            transition: transform 0.3s, color 0.3s; /* Smooth transition */ 
+        } 
+ 
+        .text:hover { 
+            color: #e74c3c; /* Change color on hover */ 
+            transform: translateY(-10px) rotateY(10deg); /* 3D effect on hover */ 
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); /* Enhanced shadow on hover */ 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+<div class="text">3D Hover Text</div> 
+ 
+</body> 
+</html>
