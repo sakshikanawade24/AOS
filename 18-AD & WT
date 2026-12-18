@@ -1,0 +1,133 @@
+sudo systemctl start neo4j
+cypher-shell -u neo4j
+:use neo4j
+------------------------------
+CREATE
+(d1:Doctor {
+    name: 'Dr. Amit',
+    area: 'Kothrud',
+    experience: 10,
+    fees: 500
+}),
+
+(d2:Doctor {
+    name: 'Dr. Priya',
+    area: 'Seren Meadows',
+    experience: 8,
+    fees: 600
+}),
+
+(d3:Doctor {
+    name: 'Dr. Rahul',
+    area: 'Baner',
+    experience: 12,
+    fees: 700
+}),
+
+(d4:Doctor {
+    name: 'Dr. Sneha',
+    area: 'Kothrud',
+    experience: 6,
+    fees: 400
+});
+--------------------------------------------------
+CREATE
+(s1:Specialization {name:'Orthopedic'}),
+(s2:Specialization {name:'Pediatrics'}),
+(s3:Specialization {name:'Gynaecology'}),
+(s4:Specialization {name:'Heart Specialist'});
+---------------------------------------------------
+CREATE
+(h1:Hospital {name:'City Hospital', area:'Kothrud'}),
+(h2:Hospital {name:'Ruby Hospital', area:'Pune'}),
+(h3:Hospital {name:'Sahyadri Hospital', area:'Baner'}),
+(h4:Hospital {name:'Care Hospital', area:'Pune'});
+---------------------------------------------------------
+CREATE
+(cl1:Clinic {name:'Amit Clinic', area:'Kothrud'}),
+(cl2:Clinic {name:'Priya Clinic', area:'Seren Meadows'});
+--------------------------------------------------------
+CREATE
+(p1:Person {name:'Rahul', city:'Pune'}),
+(p2:Person {name:'Sneha', city:'Pune'}),
+(p3:Person {name:'Amit', city:'Pune'}),
+(p4:Person {name:'Priya', city:'Pune'});
+-----------------------------------------------------
+MATCH
+(d1:Doctor {name:'Dr. Amit'}),
+(d2:Doctor {name:'Dr. Priya'}),
+(d3:Doctor {name:'Dr. Rahul'}),
+(h1:Hospital {name:'City Hospital'}),
+(h2:Hospital {name:'Ruby Hospital'}),
+(h3:Hospital {name:'Sahyadri Hospital'}),
+(h4:Hospital {name:'Care Hospital'})
+----------------------------------------------------
+CREATE
+(d1)-[:VISITS {days:'Monday'}]->(h1),
+(d1)-[:VISITS {days:'Tuesday'}]->(h2),
+(d1)-[:VISITS {days:'Friday'}]->(h3),
+(d2)-[:VISITS]->(h2),
+(d3)-[:VISITS]->(h1),
+(d3)-[:VISITS]->(h3),
+(d3)-[:VISITS]->(h4);
+-----------------------------------------------------
+MATCH
+(d1:Doctor {name:'Dr. Amit'}),
+(d2:Doctor {name:'Dr. Priya'}),
+(cl1:Clinic {name:'Amit Clinic'}),
+(cl2:Clinic {name:'Priya Clinic'})
+---------------------------------------------------
+CREATE
+(d1)-[:OWNS]->(cl1),
+(d2)-[:OWNS]->(cl2);
+------------------------------------
+MATCH
+(p1:Person {name:'Rahul'}),
+(p2:Person {name:'Sneha'}),
+(p3:Person {name:'Amit'}),
+(p4:Person {name:'Priya'}),
+(d2:Doctor {name:'Dr. Priya'})
+----------------------------------
+CREATE
+(p1)-[:RECOMMENDS]->(d2),
+(p2)-[:RECOMMENDS]->(d2),
+(p3)-[:RECOMMENDS]->(d2),
+(p4)-[:RECOMMENDS]->(d2);
+-------------------------------
+MATCH
+(p1:Person {name:'Rahul'}),
+(p2:Person {name:'Sneha'}),
+(d1:Doctor {name:'Dr. Amit'}),
+(d2:Doctor {name:'Dr. Priya'})
+------------------------------
+CREATE
+(p1)-[:REVIEWED {rating:5, comment:'Excellent'}]->(d2),
+(p2)-[:REVIEWED {rating:4, comment:'Good'}]->(d1);
+-----------------------------------------------------
+Execute: MATCH (n)
+         RETURN n;
+----------------------------------------------------
+To see nodes and their relationships together: MATCH (n)-[r]->(m)
+                                              RETURN n,r,m;
+---------------------------------------------------------------
+A]: MATCH (d:Doctor)-[:HAS_SPECIALIZATION]->(s:Specialization)
+WHERE s.name = 'Orthopedic'
+AND d.area = 'Kothrud'
+RETURN d.name, d.area;
+
+B]: MATCH (d:Doctor)-[:HAS_SPECIALIZATION]->(s:Specialization)
+WHERE s.name = 'Gynaecology'
+RETURN d.name;
+
+C]: MATCH (p:Person)-[:RECOMMENDS]->(d:Doctor)
+      -[:HAS_SPECIALIZATION]->(s:Specialization)
+WHERE s.name = 'Pediatrics'
+AND d.area = 'Seren Meadows'
+RETURN d.name, COUNT(p) AS totalRecommendations
+ORDER BY totalRecommendations DESC
+LIMIT 1;
+
+D]: MATCH (d:Doctor)-[:VISITS]->(h:Hospital)
+WITH d, COUNT(DISTINCT h) AS totalHospitals
+WHERE totalHospitals > 2
+RETURN d.name, totalHospitals;
