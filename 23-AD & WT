@@ -1,0 +1,179 @@
+sudo systemctl start neo4j
+cypher-shell -u neo4j -p BCS12345
+:use neo4j
+
+CREATE
+(v1:Vehicle {
+    id: 1,
+    name: 'Activa',
+    type: 'Two-Wheeler',
+    company: 'Honda',
+    fuel: 'Petrol',
+    price: 90000,
+    features: 'Automatic, 110cc'
+}),
+
+(v2:Vehicle {
+    id: 2,
+    name: 'Splendor',
+    type: 'Two-Wheeler',
+    company: 'Hero',
+    fuel: 'Petrol',
+    price: 80000,
+    features: 'Mileage, 125cc'
+}),
+
+(v3:Vehicle {
+    id: 3,
+    name: 'Swift',
+    type: 'Four-Wheeler',
+    company: 'Maruti Suzuki',
+    fuel: 'Petrol',
+    price: 700000,
+    features: '5 Seats, Air Conditioning'
+}),
+
+(v4:Vehicle {
+    id: 4,
+    name: 'Creta',
+    type: 'Four-Wheeler',
+    company: 'Hyundai',
+    fuel: 'Diesel',
+    price: 1200000,
+    features: '5 Seats, Sunroof'
+}),
+
+(v5:Vehicle {
+    id: 5,
+    name: 'City',
+    type: 'Four-Wheeler',
+    company: 'Honda',
+    fuel: 'Petrol',
+    price: 1500000,
+    features: '5 Seats, Automatic'
+});
+
+CREATE
+(c1:Customer {
+    id: 1,
+    name: 'Rahul',
+    age: 25,
+    city: 'Pune'
+}),
+
+(c2:Customer {
+    id: 2,
+    name: 'Priya',
+    age: 23,
+    city: 'Nashik'
+}),
+
+(c3:Customer {
+    id: 3,
+    name: 'Amit',
+    age: 28,
+    city: 'Mumbai'
+}),
+
+(c4:Customer {
+    id: 4,
+    name: 'Sneha',
+    age: 24,
+    city: 'Pune'
+}),
+
+(c5:Customer {
+    id: 5,
+    name: 'Rohan',
+    age: 26,
+    city: 'Nashik'
+});
+
+MATCH (c:Customer {name:'Rahul'}),
+(v:Vehicle {name:'Activa'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Rahul'}),
+(v:Vehicle {name:'Swift'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Priya'}),
+(v:Vehicle {name:'Splendor'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Amit'}),
+(v:Vehicle {name:'Creta'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Sneha'}),
+(v:Vehicle {name:'Swift'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Sneha'}),
+(v:Vehicle {name:'City'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Rohan'}),
+(v:Vehicle {name:'Activa'})
+CREATE (c)-[:BOUGHT]->(v);
+
+MATCH (c:Customer {name:'Rahul'}),
+(v:Vehicle {name:'Swift'})
+CREATE (c)-[:RECOMMENDED]->(v);
+
+MATCH (c:Customer {name:'Priya'}),
+(v:Vehicle {name:'Swift'})
+CREATE (c)-[:RECOMMENDED]->(v);
+
+MATCH (c:Customer {name:'Amit'}),
+(v:Vehicle {name:'Creta'})
+CREATE (c)-[:RECOMMENDED]->(v);
+
+MATCH (c:Customer {name:'Sneha'}),
+(v:Vehicle {name:'Swift'})
+CREATE (c)-[:RECOMMENDED]->(v);
+
+MATCH (c:Customer {name:'Rohan'}),
+(v:Vehicle {name:'Creta'})
+CREATE (c)-[:RECOMMENDED]->(v);
+
+MATCH (c:Customer {name:'Rahul'}),
+(v:Vehicle {name:'Swift'})
+CREATE (c)-[:RATED {rating:5}]->(v);
+
+MATCH (c:Customer {name:'Priya'}),
+(v:Vehicle {name:'Activa'})
+CREATE (c)-[:RATED {rating:4}]->(v);
+
+MATCH (c:Customer {name:'Amit'}),
+(v:Vehicle {name:'Creta'})
+CREATE (c)-[:RATED {rating:5}]->(v);
+
+MATCH (c:Customer {name:'Sneha'}),
+(v:Vehicle {name:'Swift'})
+CREATE (c)-[:RATED {rating:4}]->(v);
+
+Display the Complete Graph: MATCH (n)
+                            RETURN n;
+
+To display nodes and relationships together: MATCH (c:Customer)-[r]->(v:Vehicle)
+                                             RETURN c,r,v;
+
+A] MATCH (v:Vehicle)
+WHERE v.type = 'Four-Wheeler'
+RETURN v.name, v.company, v.fuel,
+       v.price, v.features;
+
+B] MATCH (c:Customer)-[:BOUGHT]->(v:Vehicle)
+WHERE v.type = 'Two-Wheeler'
+RETURN c.name;
+
+C] MATCH (c:Customer)-[:BOUGHT]->(v:Vehicle)
+WITH c, COUNT(DISTINCT v.type) AS total
+WHERE total > 1
+RETURN c.name, total;
+
+D] MATCH (c:Customer)-[:RECOMMENDED]->(v:Vehicle)
+RETURN v.type, COUNT(*) AS totalRecommendations
+ORDER BY totalRecommendations DESC
+LIMIT 1;
