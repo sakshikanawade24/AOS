@@ -1,0 +1,96 @@
+QUE 1:
+mkdir Image_Practical
+cd Image_Practical
+pwd
+nano index.html
+ls ~/Downloads
+cp ~/Downloads/photo.jpg image.jpg
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Tiles and Rotation</title>
+
+    <style>
+        body {
+            text-align: center;
+            background-color: lightyellow;
+            font-family: Arial;
+        }
+
+        h2 {
+            color: blue;
+        }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(3, 150px);
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .tiles img {
+            width: 150px;
+            height: 120px;
+            border: 2px solid black;
+        }
+
+        #mainImage {
+            width: 250px;
+            height: 180px;
+            margin: 20px;
+            transition: transform 0.5s;
+        }
+
+        button {
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Image Display in Tiles</h2>
+
+    <div class="tiles">
+        <img src="image.jpg">
+        <img src="image.jpg">
+        <img src="image.jpg">
+        <img src="image.jpg">
+        <img src="image.jpg">
+        <img src="image.jpg">
+    </div>
+
+    <h2>Image Rotation</h2>
+
+    <img src="image.jpg" id="mainImage">
+
+    <br>
+
+    <button onclick="rotateClockwise()">Clockwise</button>
+
+    <button onclick="rotateAntiClockwise()">Anticlockwise</button>
+
+    <script>
+        let angle = 0;
+
+        function rotateClockwise() {
+            angle += 90;
+            document.getElementById("mainImage")
+                .style.transform = "rotate(" + angle + "deg)";
+        }
+
+        function rotateAntiClockwise() {
+            angle -= 90;
+            document.getElementById("mainImage")
+                .style.transform = "rotate(" + angle + "deg)";
+        }
+    </script>
+
+</body>
+</html>
+
+for run:firefox index.html
