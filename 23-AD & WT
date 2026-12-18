@@ -1,7 +1,7 @@
 sudo systemctl start neo4j
 cypher-shell -u neo4j -p BCS12345
 :use neo4j
-
+-------------------
 CREATE
 (v1:Vehicle {
     id: 1,
@@ -52,7 +52,7 @@ CREATE
     price: 1500000,
     features: '5 Seats, Automatic'
 });
-
+-------------------
 CREATE
 (c1:Customer {
     id: 1,
@@ -88,77 +88,77 @@ CREATE
     age: 26,
     city: 'Nashik'
 });
-
+--------------------------
 MATCH (c:Customer {name:'Rahul'}),
 (v:Vehicle {name:'Activa'})
 CREATE (c)-[:BOUGHT]->(v);
-
+-------------------------
 MATCH (c:Customer {name:'Rahul'}),
 (v:Vehicle {name:'Swift'})
 CREATE (c)-[:BOUGHT]->(v);
-
+------------------------------
 MATCH (c:Customer {name:'Priya'}),
 (v:Vehicle {name:'Splendor'})
 CREATE (c)-[:BOUGHT]->(v);
-
+--------------------------------
 MATCH (c:Customer {name:'Amit'}),
 (v:Vehicle {name:'Creta'})
 CREATE (c)-[:BOUGHT]->(v);
-
+---------------------------------
 MATCH (c:Customer {name:'Sneha'}),
 (v:Vehicle {name:'Swift'})
 CREATE (c)-[:BOUGHT]->(v);
-
+------------------------------
 MATCH (c:Customer {name:'Sneha'}),
 (v:Vehicle {name:'City'})
 CREATE (c)-[:BOUGHT]->(v);
-
+----------------------------
 MATCH (c:Customer {name:'Rohan'}),
 (v:Vehicle {name:'Activa'})
 CREATE (c)-[:BOUGHT]->(v);
-
+-----------------------------
 MATCH (c:Customer {name:'Rahul'}),
 (v:Vehicle {name:'Swift'})
 CREATE (c)-[:RECOMMENDED]->(v);
-
+------------------------------
 MATCH (c:Customer {name:'Priya'}),
 (v:Vehicle {name:'Swift'})
 CREATE (c)-[:RECOMMENDED]->(v);
-
+------------------------------------
 MATCH (c:Customer {name:'Amit'}),
 (v:Vehicle {name:'Creta'})
 CREATE (c)-[:RECOMMENDED]->(v);
-
+-------------------------------------
 MATCH (c:Customer {name:'Sneha'}),
 (v:Vehicle {name:'Swift'})
 CREATE (c)-[:RECOMMENDED]->(v);
-
+-----------------------------------
 MATCH (c:Customer {name:'Rohan'}),
 (v:Vehicle {name:'Creta'})
 CREATE (c)-[:RECOMMENDED]->(v);
-
+---------------------------
 MATCH (c:Customer {name:'Rahul'}),
 (v:Vehicle {name:'Swift'})
 CREATE (c)-[:RATED {rating:5}]->(v);
-
+------------------------------
 MATCH (c:Customer {name:'Priya'}),
 (v:Vehicle {name:'Activa'})
 CREATE (c)-[:RATED {rating:4}]->(v);
-
+---------------------------------
 MATCH (c:Customer {name:'Amit'}),
 (v:Vehicle {name:'Creta'})
 CREATE (c)-[:RATED {rating:5}]->(v);
-
+-----------------------------
 MATCH (c:Customer {name:'Sneha'}),
 (v:Vehicle {name:'Swift'})
 CREATE (c)-[:RATED {rating:4}]->(v);
-
+-------------------------------------
 Display the Complete Graph: MATCH (n)
                             RETURN n;
-
+-------------------------------------------------
 To display nodes and relationships together: MATCH (c:Customer)-[r]->(v:Vehicle)
                                              RETURN c,r,v;
-
+--------------------------------------------------
 A] MATCH (v:Vehicle)
 WHERE v.type = 'Four-Wheeler'
 RETURN v.name, v.company, v.fuel,
